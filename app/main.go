@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"os"
 	"time"
 
 	"shipment-tracker/domain"
@@ -19,7 +20,7 @@ func main() {
 
 	e.File("/", "website/index.html")
 
-	pc, err := _packageClient.NewRabbitMQClient("amqp://guest:guest@localhost:5672/")
+	pc, err := _packageClient.NewRabbitMQClient(os.Getenv("RABBITMQ_URL"))
 	if err != nil {
 		log.Panicln(err)
 	}
